@@ -1,4 +1,5 @@
 #include "GC9A01A.h"
+#include "esp_idf_version.h"
 
 static const char *TAG_LCD = "GC9A01";
 
@@ -36,7 +37,11 @@ void LCD_Init(void)
 
     esp_lcd_panel_dev_config_t panel_config = {
         .reset_gpio_num = EXAMPLE_PIN_NUM_LCD_RST,
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+        .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR,
+#else
         .rgb_endian = LCD_RGB_ENDIAN_BGR,
+#endif
         .bits_per_pixel = 16,
     };
     ESP_LOGI(TAG_LCD, "Install GC9A01 panel driver");
@@ -86,7 +91,11 @@ void LCD2_Init(void){
 
     esp_lcd_panel_dev_config_t panel_config = {
         .reset_gpio_num = EXAMPLE_PIN_NUM_LCD2_RST,
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+        .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR,
+#else
         .rgb_endian = LCD_RGB_ENDIAN_BGR,
+#endif
         .bits_per_pixel = 16,
     };
     ESP_LOGI(TAG_LCD, "Install GC9A01 panel driver");
